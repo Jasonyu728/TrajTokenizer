@@ -1,28 +1,23 @@
-# Resume Bullets
+# 简历表述
 
-Use these as a starting point and adjust numbers after the next validation run.
+下面内容可以作为简历项目经历的起点。后续完成更大 split 验证后，应同步更新相关数字。
 
-## English
+## 简历要点
 
-- Built TrajTokenizer, a token-based autonomous driving planning prototype that
-  discretizes 8 second ego futures into 16 rolling-reference motion tokens and
-  predicts future token sequences from nuPlan scene context.
-- Trained a 2048-code VQ-VAE trajectory vocabulary with 0.140 m ADE, 0.285 m
-  FDE, 97.0 percent code utilization, and 1295.1 perplexity on tokenizer
-  reconstruction evaluation.
-- Replaced a continuous diffusion decoder with a one-shot DP-encoder token head,
-  then decoded token candidates into trajectories for nuPlan closed-loop
-  simulation.
-- Designed trajectory-level candidate reranking using model likelihood, route
-  progress, route deviation, safety proxy, and smoothness proxy, improving
-  closed-loop `val14` Score from 54.39 to 86.63 in ablation experiments.
-- Analyzed planner failure modes across comfort, progress, collision, and TTC
-  metrics; identified larger-split generalization and lead-vehicle interaction
-  safety as the next major bottlenecks.
+- 构建 TrajTokenizer 自动驾驶规划原型，将 8 秒 ego 未来轨迹离散为 16 个
+  rolling-reference motion tokens，并基于 nuPlan 场景上下文预测未来 token 序列。
+- 训练 2048-code VQ-VAE trajectory vocabulary，在 tokenizer 重构评测上达到
+  0.140 m ADE、0.285 m FDE、97.0% code utilization 和 1295.1 perplexity。
+- 将连续 diffusion decoder 替换为 one-shot DP-encoder token head，并将 token
+  候选解码为轨迹接入 nuPlan closed-loop simulation。
+- 设计 trajectory-level candidate reranking，融合模型 likelihood、route progress、
+  route deviation、安全代理指标和平滑性代理指标，在消融实验中将 closed-loop
+  `val14` Score 从 54.39 提升到 86.63。
+- 从 comfort、progress、collision、TTC 等指标分析 planner 失败模式，定位更大
+  split 泛化能力和 lead-vehicle 交互安全性是下一阶段主要瓶颈。
 
-## Short Project Description
+## 项目简介
 
-TrajTokenizer is a research prototype for autonomous driving planning. It learns
-a discrete trajectory vocabulary, predicts future motion tokens from scene
-context, decodes candidate trajectories, and selects a final plan with
-closed-loop route, safety, comfort, and progress scoring.
+TrajTokenizer 是一个面向自动驾驶规划的研究原型。它学习离散 trajectory
+vocabulary，从场景上下文预测未来 motion tokens，将候选 token 序列解码为轨迹，并
+通过 closed-loop route、安全、舒适性和 progress scoring 选择最终规划轨迹。

@@ -138,9 +138,9 @@ SPLIT=val14 bash part_b/task5_sim/run_sim.sh
 
 仓库中保留了轻量级 tokenizer 使用率和 token 语义可视化：
 
-![Token usage](assets/tokenizer/vqvae_traj_usage.png)
+![Token 使用率](assets/tokenizer/vqvae_traj_usage.png)
 
-![Top token semantics](assets/tokenizer/vqvae_traj_token_semantics_top20.png)
+![Top token 语义](assets/tokenizer/vqvae_traj_token_semantics_top20.png)
 
 ## 项目状态
 

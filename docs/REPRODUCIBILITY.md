@@ -1,34 +1,34 @@
-# Reproducibility
+# 复现说明
 
-## What Is Included
+## 仓库包含什么
 
-- Source code for trajectory tokenization, token prediction, closed-loop planner
-  integration, AR decoder experiments, and token-latent flow experiments.
-- Selected result summaries under `experiments/`.
-- Lightweight tokenizer visualizations under `assets/tokenizer/`.
+- 轨迹 tokenization、token prediction、closed-loop planner 接入、AR decoder
+  实验和 token-latent flow 实验的源码。
+- `experiments/` 下的精选结果摘要。
+- `assets/tokenizer/` 下的轻量级 tokenizer 可视化。
 
-## What Is Not Included
+## 仓库不包含什么
 
-- nuPlan data or derived `.npz` files.
-- Training caches under `part_a/cache` or `part_b/cache`.
-- Model checkpoints such as `.pt`, `.pth`, or `.ckpt`.
-- Raw nuPlan simulation outputs such as parquet metric folders.
-- Local machine paths.
+- nuPlan 原始数据或由 nuPlan 派生出的 `.npz` 文件。
+- `part_a/cache` 或 `part_b/cache` 下的训练 cache。
+- `.pt`、`.pth`、`.ckpt` 等模型 checkpoint。
+- parquet metric 文件夹等原始 nuPlan 仿真输出。
+- 本机绝对路径。
 
-## Expected Data Format
+## 期望的数据格式
 
-The scripts expect nuPlan-derived `.npz` samples. The most important fields are:
+脚本期望读取由 nuPlan 预处理得到的 `.npz` 样本。最重要的字段包括：
 
-- `ego_agent_future`: future ego trajectory, at least `(80, 3)`.
-- `ego_current_state`: current ego state, shape `(10,)`.
-- `neighbor_agents_past`: neighbor history.
-- `lanes`, `route_lanes`: map and route polylines.
-- `static_objects`, `lanes_speed_limit`, `lanes_has_speed_limit`: required by
-  the DP encoder variant.
+- `ego_agent_future`：未来 ego 轨迹，至少为 `(80, 3)`。
+- `ego_current_state`：当前 ego 状态，shape 为 `(10,)`。
+- `neighbor_agents_past`：周围车辆历史信息。
+- `lanes`、`route_lanes`：地图和 route polyline。
+- `static_objects`、`lanes_speed_limit`、`lanes_has_speed_limit`：DP encoder
+  版本需要的额外字段。
 
-## Core Commands
+## 核心命令
 
-Tokenizer:
+Tokenizer：
 
 ```bash
 python part_a/build_cache.py \
@@ -45,7 +45,7 @@ python part_a/train.py \
   --out part_a/runs/vqvae_huge_k2048
 ```
 
-Shared prediction dataset:
+构建共享的 token prediction 数据集：
 
 ```bash
 python part_b/build_dataset.py \
@@ -55,7 +55,7 @@ python part_b/build_dataset.py \
   --max_files 50000
 ```
 
-Main token predictor:
+训练主线 token predictor：
 
 ```bash
 python part_b/task4_dp_encoder/train.py \
@@ -68,7 +68,7 @@ python part_b/task4_dp_encoder/train.py \
   --out part_b/task4_dp_encoder/runs/seq_head
 ```
 
-Closed-loop simulation:
+Closed-loop 仿真：
 
 ```bash
 export NUPLAN_DEVKIT_ROOT=/path/to/nuplan-devkit
@@ -83,11 +83,10 @@ export TOKENIZER_CKPT=/path/to/vqvae_tokenizer.pt
 SPLIT=val14 bash part_b/task5_sim/run_sim.sh
 ```
 
-## Notes
+## 注意事项
 
-- The closed-loop planner reuses DiffusionPlanner's DataProcessor and nuPlan
-  integration conventions. You need a compatible local DiffusionPlanner checkout.
-- Larger splits such as `val50` and `val100` should be used before making strong
-  planner-performance claims.
-- Checkpoints should be distributed separately, for example through GitHub
-  Releases or Hugging Face, after license and data-policy checks.
+- Closed-loop planner 复用了 DiffusionPlanner 的 DataProcessor 和 nuPlan 接入方式，
+  因此需要本地有兼容的 DiffusionPlanner checkout。
+- 在做强 planner 性能结论之前，应使用 `val50`、`val100` 等更大 split 进行验证。
+- Checkpoint 应在完成 license 和数据政策检查后单独分发，例如通过 GitHub
+  Releases 或 Hugging Face。
