@@ -1,0 +1,57 @@
+token_planner:
+  _target_: part_b.task5_sim.planner.TokenPlanner
+  _convert_: 'all'
+
+  args_file: ???        # DP 训练的 args.json 路径，由 run_sim.sh 覆盖
+  predictor_ckpt: ???   # Part B Task 4 best.pt
+  tokenizer_ckpt: ???   # Part A vqvae best.pt
+
+  past_trajectory_sampling:
+    _target_: nuplan.planning.simulation.trajectory.trajectory_sampling.TrajectorySampling
+    num_poses: 20
+    time_horizon: 2.0
+
+  future_trajectory_sampling:
+    _target_: nuplan.planning.simulation.trajectory.trajectory_sampling.TrajectorySampling
+    num_poses: 80
+    time_horizon: 8.0
+
+  device: cuda
+
+  # Rerank
+  # mode=token:      旧版逐 token progress rerank
+  # mode=trajectory: beam 生成完整轨迹后按 progress/route/safety/smoothness 打分
+  # rerank_progress_weight: 0=纯 argmax，越大越偏向高 progress
+  rerank_mode: trajectory
+  rerank_first_n: 4
+  rerank_k: 5
+  rerank_progress_weight: 0.3
+  rerank_beam_size: 32
+  rerank_candidate_pool: 32
+  rerank_progress_topk: 4
+  rerank_model_weight: 0.25
+  rerank_route_weight: 0.15
+  rerank_safety_weight: 0.80
+  rerank_smooth_weight: 0.20
+  rerank_safety_first: true
+  rerank_min_progress_keep: 0.70
+  rerank_log_anchor: true
+  rerank_stable_first: true
+  rerank_stable_progress_keep: 0.88
+  rerank_legacy_rescue: true
+  rerank_pool_rescue: true
+  rerank_pool_rescue_gain_ratio: 0.07
+  rerank_pool_rescue_comfort_gain_ratio: 0.12
+  rerank_pool_rescue_comfort_max: 0.04
+  rerank_comfort_first: true
+  rerank_constrained: false
+  rerank_max_route_penalty: 2.5
+  rerank_max_safety_penalty: 0.05
+  rerank_max_smooth_penalty: 2.5
+  sanitize_trajectory: false
+  sanitize_xy_blend: 0.25
+  sanitize_speed_blend: 0.25
+  sanitize_max_speed: 14.0
+  sanitize_max_accel: 5.0
+  sanitize_max_decel: 6.0
+  sanitize_max_yaw_rate: 0.8

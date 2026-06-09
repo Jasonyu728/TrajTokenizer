@@ -1,0 +1,37 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+
+# Local environments
+.env
+.venv/
+venv/
+env/
+
+# Large generated artifacts
+data/
+cache/
+runs/
+outputs/
+nuplan_exp/
+wandb/
+
+# Model and dataset files
+*.pt
+*.pth
+*.ckpt
+*.npz
+*.parquet
+*.db
+
+# Logs
+*.log
+log*.txt
+sim_log.txt
+
+# OS/editor files
+.DS_Store
+.vscode/
+.idea/
